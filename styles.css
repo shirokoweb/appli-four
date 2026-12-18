@@ -174,6 +174,8 @@
     z-index: 20;
     background-color: var(--surface);
     border-block-end: 1px solid var(--border);
+    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   }
 
   .header-inner {
@@ -323,6 +325,7 @@
     background-color: var(--surface);
     border-block-start: 1px solid var(--border);
     padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   }
 
   .tablist {
@@ -397,6 +400,7 @@
   .main-container {
     max-inline-size: var(--max-w);
     margin-inline: auto;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   }
 
   .panel-inner {
@@ -909,7 +913,7 @@
   dialog.app-dialog {
     margin: auto;
     inline-size: min(36rem, calc(100vw - 1.5rem));
-    max-block-size: 88dvh;
+    max-block-size: min(88dvh, calc(100dvh - 2 * max(env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) - 1.5rem));
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background-color: var(--surface);
