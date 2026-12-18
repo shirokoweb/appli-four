@@ -1,6 +1,6 @@
 // Service Worker pour "Four Electrolux EOD6P46X" (offline-first).
 // Incrementez CACHE a chaque mise a jour des fichiers statiques.
-const CACHE = "appli-four-v6";
+const CACHE = "appli-four-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -42,6 +42,11 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
+  const url = new URL(req.url);
+  if ((url.protocol !== "http:" && url.protocol !== "https:") || url.origin !== self.location.origin) {
+    return;
+  }
+
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -58,8 +63,10 @@ self.addEventListener("fetch", (event) => {
     const cache = await caches.open(CACHE);
     try {
       const res = await fetch(req);
-      if (res && res.ok) {
-        cache.put(req, res.clone());
+      if (res && res.status === 200) {
+        try {
+          await cache.put(req, res.clone());
+        } catch (_) {}
       }
       return res;
     } catch (_) {
