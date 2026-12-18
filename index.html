@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("appli-four-theme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" content="#d95d1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Four Electrolux EOD6P46X</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./icons.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" id="brand-icon" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Four Electrolux EOD6P46X</h1>
+          <p class="brand-sub">72 L &bull; SteamBake &bull; Pyrolyse &bull; PNC 949499646</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="wakelock-btn" class="btn-icon" aria-pressed="false" hidden>
+          <span id="wakelock-icon" aria-hidden="true"></span>
+          <span class="wakelock-label">Écran actif</span>
+        </button>
+        <button type="button" id="sync-open-btn" class="btn-icon" aria-label="Partager favoris et réglages">
+          <span id="sync-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Partager</span>
+        </button>
+        <button type="button" id="theme-toggle-btn" class="btn-icon" aria-label="Basculer le thème clair ou sombre">
+          <span id="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" aria-label="Navigation principale">
+    <div class="tablist" role="tablist" aria-label="Sections du guide four">
+      <button type="button" role="tab" id="tab-cuisiner" class="tab-btn" aria-selected="true" tabindex="0">
+        <span class="tab-icon" data-icon="assisted" aria-hidden="true"></span>
+        <span>Cuisiner</span>
+      </button>
+      <button type="button" role="tab" id="tab-modes" class="tab-btn" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" data-icon="true-fan" aria-hidden="true"></span>
+        <span>Modes (9)</span>
+      </button>
+      <button type="button" role="tab" id="tab-reglages" class="tab-btn" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" data-icon="clock" aria-hidden="true"></span>
+        <span>Minuteurs</span>
+      </button>
+      <button type="button" role="tab" id="tab-entretien" class="tab-btn" aria-selected="false" tabindex="-1">
+        <span class="tab-icon" data-icon="cleaning" aria-hidden="true"></span>
+        <span>Entretien &amp; SOS</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- Onglet 1 : Cuisiner -->
+    <section id="panel-cuisiner" role="tabpanel" aria-labelledby="tab-cuisiner" tabindex="0">
+      <div class="panel-inner">
+        <search>
+          <div class="search-row">
+            <div class="search-box">
+              <label for="global-search" class="visually-hidden">Rechercher un plat, un code P1-P45 ou un ingrédient</label>
+              <span id="search-icon" aria-hidden="true"></span>
+              <input
+                id="global-search"
+                class="search-input"
+                type="search"
+                placeholder="Ex : poulet, pizza, P18, tarte, gratin..."
+                autocomplete="off"
+              >
+              <button type="button" id="clear-search" class="clear-search-btn" aria-label="Effacer la recherche" hidden>
+                <span id="clear-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+            <button type="button" id="add-custom-btn" class="btn-primary">
+              <span id="plus-icon" aria-hidden="true"></span>
+              <span>Mon réglage</span>
+            </button>
+          </div>
+        </search>
+
+        <div class="chip-scroller" id="source-chips" role="group" aria-label="Filtrer par source"></div>
+        <div class="chip-scroller" id="category-chips" role="group" aria-label="Filtrer par type d'aliment"></div>
+
+        <div class="results-meta">
+          <span id="results-count" aria-live="polite"></span>
+          <span class="mono">Niveaux : 1 (bas) à 5 (haut)</span>
+        </div>
+
+        <div id="cook-results" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- Onglet 2 : Les 9 modes de la manette -->
+    <section id="panel-modes" role="tabpanel" aria-labelledby="tab-modes" hidden="until-found">
+      <div class="panel-inner">
+        <div class="callout callout-steam">
+          <strong>Règle d'or SteamBake (Cuisson vapeur)</strong>
+          <span>Remplir le creux du fond avec max <strong>250 ml d'eau du robinet</strong> uniquement quand le four est <strong>FROID</strong>, puis préchauffer 10 min à vide avant d'enfourner.</span>
+        </div>
+        <div id="modes-list" class="modes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Onglet 3 : Minuteurs, Horloge & Configurations 01-11 -->
+    <section id="panel-reglages" role="tabpanel" aria-labelledby="tab-reglages" hidden="until-found">
+      <div class="panel-inner">
+        <div class="callout">
+          <strong>Piège fréquent : Minuteur vs Heure de cuisson (STOP)</strong>
+          <span>La cloche simple sonne mais laisse le four allumé. Pour couper automatiquement la chauffe, choisissez l'icône <strong>Cloche + STOP</strong>.</span>
+        </div>
+
+        <div id="timers-list" class="card-grid"></div>
+
+        <section class="section-card">
+          <h2 class="section-title">Commandes rapides du bandeau</h2>
+          <div id="quick-controls-list" class="card-grid"></div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title">Arrêt automatique de sécurité</h2>
+          <p class="muted">Si aucun réglage n'est modifié pendant une cuisson longue sans durée programmée, le four s'arrête seul après :</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Température réglée</th>
+                  <th scope="col">Durée maximale avant arrêt</th>
+                </tr>
+              </thead>
+              <tbody id="auto-shutoff-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title">Sous-menu Configurations (01 à 11)</h2>
+          <p class="muted">Accès : Manette gauche sur Menu (3 barres) &rarr; manette droite sur Engrenage + OK &rarr; numéro + OK.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Réglage</th>
+                  <th scope="col">Valeurs</th>
+                </tr>
+              </thead>
+              <tbody id="configs-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Onglet 4 : Entretien, Pyrolyse & Dépannage -->
+    <section id="panel-entretien" role="tabpanel" aria-labelledby="tab-entretien" hidden="until-found">
+      <div class="panel-inner">
+        <section class="section-card">
+          <h2 class="section-title">Assistant Pyrolyse (C1 / C2 / C3)</h2>
+          <p class="muted">Cochez les 7 points de sécurité avant de tourner la manette sur Menu &rarr; Nettoyage :</p>
+          <div id="pyro-checklist" class="checklist"></div>
+          <div id="pyro-status" class="callout callout-danger" aria-live="polite"></div>
+          <div id="pyro-programs" class="pyro-grid"></div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title">Détartrage SteamBake (tous les 5 à 10 cycles)</h2>
+          <div class="callout callout-steam">
+            <span>Cycles vapeur enregistrés depuis le dernier détartrage : <strong id="steam-count">0</strong></span>
+            <div class="badge-row">
+              <button type="button" id="steam-inc-btn" class="btn-secondary">+1 cuisson vapeur</button>
+              <button type="button" id="steam-reset-btn" class="btn-secondary">Détartrage effectué</button>
+            </div>
+          </div>
+          <ol class="step-list">
+            <li>Attendre que le four soit complètement <strong>froid</strong>.</li>
+            <li>Verser <strong>250 ml de vinaigre blanc</strong> (max 6 % d'acidité, sans additif) ou d'acide citrique dans le creux de la cavité.</li>
+            <li>Laisser dissoudre le calcaire <strong>30 minutes à température ambiante</strong> (ne pas chauffer).</li>
+            <li>Nettoyer et rincer la cavité avec de l'eau chaude et un chiffon doux.</li>
+          </ol>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title">Dépannage &amp; Interventions</h2>
+          <details class="sos-details" name="sos" open>
+            <summary>Codes d'erreur et pannes fréquentes</summary>
+            <div class="details-body" id="error-codes-list"></div>
+          </details>
+          <details class="sos-details" name="sos">
+            <summary>Retirer les supports de grille latéraux (avant pyrolyse)</summary>
+            <div class="details-body">
+              <ol class="step-list">
+                <li>Éteindre le four et attendre le refroidissement complet.</li>
+                <li>Écarter d'abord l'<strong>avant</strong> du support de grille par rapport à la paroi latérale.</li>
+                <li>Écarter ensuite l'<strong>arrière</strong> et sortir le support.</li>
+                <li>Pour réinstaller : procéder dans l'ordre inverse (arrière d'abord, puis clipser l'avant).</li>
+              </ol>
+            </div>
+          </details>
+          <details class="sos-details" name="sos">
+            <summary>Démonter et nettoyer la porte (3 panneaux de verre)</summary>
+            <div class="details-body">
+              <div class="callout callout-danger">
+                <span>Ne jamais passer les panneaux de verre ou les accessoires au lave-vaisselle. Ne pas utiliser de racloir métallique ni de nettoyeur vapeur.</span>
+              </div>
+              <ol class="step-list">
+                <li>Ouvrir complètement la porte et soulever / tirer les <strong>2 loquets de charnières</strong> jusqu'au clic.</li>
+                <li>Fermer la porte à mi-chemin (première position d'ouverture), puis soulever et tirer pour la déposer sur un chiffon doux.</li>
+                <li>Presser les deux côtés de la garniture supérieure <strong>B</strong> vers l'intérieur pour déclipser le cache et le tirer vers l'avant.</li>
+                <li>Dégager les vitres par le bord supérieur une par une (en commençant par la vitre supérieure).</li>
+                <li>Laver à l'eau savonneuse et bien sécher. Reposer les vitres <strong>A et B dans le bon ordre</strong> en vérifiant les marquages imprimés sur le côté de chaque vitre (la vitre centrale doit bien rentrer dans son logement).</li>
+                <li>Reclipser la garniture (clic), remettre la porte et rabattre les loquets jusqu'au clic.</li>
+              </ol>
+            </div>
+          </details>
+          <details class="sos-details" name="sos">
+            <summary>Remplacer l'ampoule du four</summary>
+            <div class="details-body">
+              <ol class="step-list">
+                <li>Éteindre et laisser refroidir le four, puis <strong>couper l'alimentation électrique</strong> (disjoncteur).</li>
+                <li>Poser un chiffon dans le fond de la cavité pour protéger l'émail.</li>
+                <li>Tourner le diffuseur en verre pour le retirer et le nettoyer.</li>
+                <li>Remplacer par une <strong>ampoule halogène résistante à 300 °C</strong> (source lumineuse classe G). Toujours la tenir avec un chiffon sec (jamais à mains nues).</li>
+              </ol>
+            </div>
+          </details>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title">Notice constructeur originale</h2>
+          <p class="muted">En cas de doute technique ou d'installation, consultez le PDF complet (en cache hors-ligne dès l'installation de l'application).</p>
+          <a class="btn-secondary" href="./701130118_UserManual_240719TF4Y.pdf" target="_blank" rel="noopener">Ouvrir la notice PDF Electrolux (28 pages)</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialogue détail d'un programme / repère -->
+  <dialog id="item-dialog" class="app-dialog" closedby="any" aria-labelledby="item-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h1 id="item-dialog-title" class="dialog-title"></h1>
+        <p id="item-dialog-sub" class="cook-card-sub"></p>
+      </div>
+      <button type="button" class="btn-icon" data-close-dialog="item-dialog" aria-label="Fermer la fiche">
+        <span class="close-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="dialog-body" id="item-dialog-body"></div>
+    <div class="dialog-foot" id="item-dialog-foot"></div>
+  </dialog>
+
+  <!-- Dialogue ajout / modification d'un réglage maison -->
+  <dialog id="custom-dialog" class="app-dialog" closedby="any" aria-labelledby="custom-dialog-title">
+    <div class="dialog-head">
+      <h1 id="custom-dialog-title" class="dialog-title">Ajouter un réglage maison</h1>
+      <button type="button" class="btn-icon" data-close-dialog="custom-dialog" aria-label="Fermer le formulaire">
+        <span class="close-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <form id="custom-form" class="dialog-form">
+      <input type="hidden" id="custom-id">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="custom-title">Nom du plat</label>
+            <input id="custom-title" type="text" required placeholder="Ex : Pain cocotte, Quiche poireaux...">
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="custom-category">Catégorie</label>
+              <select id="custom-category">
+                <option value="plat">Plats &amp; Gratins</option>
+                <option value="pizza-pain">Pizza &amp; Pain</option>
+                <option value="viande">Viandes</option>
+                <option value="volaille">Volailles</option>
+                <option value="poisson">Poissons</option>
+                <option value="patisserie">Pâtisserie</option>
+                <option value="accompagnement">Légumes &amp; Pdt</option>
+                <option value="surgele">Surgelés</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custom-mode">Mode du four</label>
+              <select id="custom-mode"></select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="custom-temp">Température</label>
+              <input id="custom-temp" type="text" placeholder="Ex : 190 °C">
+            </div>
+            <div class="field">
+              <label for="custom-duration">Durée</label>
+              <input id="custom-duration" type="text" placeholder="Ex : 35 min">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="custom-level">Niveau de grille (1 à 5)</label>
+              <select id="custom-level">
+                <option value="1">Niveau 1 (le plus bas)</option>
+                <option value="2" selected>Niveau 2</option>
+                <option value="3">Niveau 3 (milieu)</option>
+                <option value="4">Niveau 4</option>
+                <option value="5">Niveau 5 (le plus haut)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custom-water">Eau cavité (SteamBake)</label>
+              <input id="custom-water" type="text" placeholder="Ex : 150 ml (optionnel)">
+            </div>
+          </div>
+          <label class="check-item" for="custom-preheat">
+            <input id="custom-preheat" type="checkbox">
+            <span>Préchauffer le four avant d'enfourner</span>
+          </label>
+          <div class="field">
+            <label for="custom-accessory">Accessoire / Plat</label>
+            <input id="custom-accessory" type="text" placeholder="Ex : Grille métallique + moule">
+          </div>
+          <div class="field">
+            <label for="custom-instructions">Notes de cuisson</label>
+            <textarea id="custom-instructions" rows="3" placeholder="Ex : Préchauffer 10 min, tourner à mi-cuisson..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn-secondary" data-close-dialog="custom-dialog">Annuler</button>
+        <button type="submit" class="btn-primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialogue partage / synchro des favoris et réglages -->
+  <dialog id="sync-dialog" class="app-dialog" closedby="any" aria-labelledby="sync-dialog-title">
+    <div class="dialog-head">
+      <h1 id="sync-dialog-title" class="dialog-title">Partager ou importer vos réglages</h1>
+      <button type="button" class="btn-icon" data-close-dialog="sync-dialog" aria-label="Fermer le partage">
+        <span class="close-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="muted">Vos favoris, notes personnelles et réglages maison sont stockés localement sur ce téléphone. Générez un lien pour les envoyer sur un autre téléphone du foyer.</p>
+      <div class="badge-row">
+        <button type="button" id="copy-sync-btn" class="btn-primary">Copier / Partager le lien de synchro</button>
+      </div>
+      <figure class="qr-card">
+        <img src="./qr-code.svg" alt="QR code vers https://shirokoweb.github.io/appli-four/" width="216" height="252" loading="lazy">
+        <figcaption class="muted">Scannez pour ouvrir l'application ou <a href="./qr-code.png" download="qr-four-electrolux.png">téléchargez le QR code à imprimer</a>.</figcaption>
+      </figure>
+      <div id="sync-import-box" class="callout callout-success" hidden>
+        <strong>Données reçues depuis un lien de partage</strong>
+        <span id="sync-import-summary"></span>
+        <div class="badge-row">
+          <button type="button" id="confirm-import-btn" class="btn-primary">Fusionner dans cet appareil</button>
+          <button type="button" id="cancel-import-btn" class="btn-secondary">Ignorer</button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn-secondary" data-close-dialog="sync-dialog">Fermer</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

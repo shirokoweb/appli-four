@@ -1,0 +1,26 @@
+{
+  "name": "Four Electrolux EOD6P46X",
+  "short_name": "Four",
+  "description": "Assistant hors-ligne pour le four Electrolux EOD6P46X : programmes P1-P45, modes, minuteurs, pyrolyse et dépannage.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14171a",
+  "theme_color": "#d95d1e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
