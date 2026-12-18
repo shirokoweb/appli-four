@@ -178,6 +178,16 @@
     padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   }
 
+  @media (display-mode: standalone) {
+    .app-header {
+      padding-block-start: calc(env(safe-area-inset-top, 0px) + 1.375rem);
+    }
+  }
+
+  :root.is-standalone .app-header {
+    padding-block-start: calc(env(safe-area-inset-top, 0px) + 1.375rem);
+  }
+
   .header-inner {
     max-inline-size: var(--max-w);
     margin-inline: auto;
@@ -1046,8 +1056,10 @@
   .toast {
     position: fixed;
     inset-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px));
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 1.5rem);
     z-index: 40;
     background-color: var(--led-bg);
     color: #ffffff;
@@ -1055,8 +1067,12 @@
     border-radius: 999px;
     font-size: 0.875rem;
     font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
     border: 1px solid var(--accent);
-    max-inline-size: calc(100vw - 2rem);
   }
 
   @media (min-width: 48rem) {

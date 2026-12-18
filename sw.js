@@ -1,6 +1,6 @@
 // Service Worker pour "Four Electrolux EOD6P46X" (offline-first).
 // Incrementez CACHE a chaque mise a jour des fichiers statiques.
-const CACHE = "appli-four-v7";
+const CACHE = "appli-four-v8";
 const SHELL = [
   "./",
   "./index.html",

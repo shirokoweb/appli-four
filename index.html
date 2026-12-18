@@ -7,6 +7,9 @@
   <meta name="color-scheme" content="light dark">
   <script>
     try {
+      if (window.navigator.standalone === true) {
+        document.documentElement.classList.add("is-standalone");
+      }
       var savedScheme = localStorage.getItem("appli-four-theme");
       if (savedScheme === "light" || savedScheme === "dark") {
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;

@@ -161,19 +161,19 @@
         } catch (_) {}
         state.wakeLock = null;
         btn.setAttribute("aria-pressed", "false");
-        showToast("Mise en veille normale rétablie");
+        showToast("Mise en veille rétablie");
         return;
       }
       try {
         state.wakeLock = await navigator.wakeLock.request("screen");
         btn.setAttribute("aria-pressed", "true");
-        showToast("L'écran restera allumé pendant la cuisine");
+        showToast("L'écran restera allumé");
         state.wakeLock.addEventListener("release", () => {
           state.wakeLock = null;
           btn.setAttribute("aria-pressed", "false");
         });
       } catch (_) {
-        showToast("Impossible de maintenir l'écran actif");
+        showToast("Maintien d'écran indisponible");
       }
     }
 
